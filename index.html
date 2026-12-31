@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجز موعد مناقشة المشروع</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>حجز موعد مناقشة المشروع النهائي</h1>
+        <p>اختر المساق ثم المحاضر ثم اليوم ثم الموعد</p>
+    </header>
+
+    <main>
+        <nav>
+            <ul id="steps">
+                <li id="tab1">1. المساق</li>
+                <li id="tab2">2. المحاضر</li>
+                <li id="tab3">3. اليوم</li>
+                <li id="tab4">4. الموعد</li>
+            </ul>
+            <div class="clear"></div>
+        </nav>
+
+        <!-- المرحلة 1 -->
+        <section id="step1">
+            <h2>اختر المساق</h2>
+            <div id="coursesList"></div>
+            <div class="clear"></div>
+        </section>
+
+        <!-- المرحلة 2 -->
+        <section id="step2">
+            <h2>اختر المحاضر</h2>
+            <p class="info" id="info2"></p>
+            <div id="lecturersList"></div>
+            <div class="clear"></div>
+            <button class="back" id="back1">رجوع إلى المساقات</button>
+        </section>
+
+        <!-- المرحلة 3 -->
+        <section id="step3">
+            <h2>اختر يوم المناقشة</h2>
+            <p class="info" id="info3"></p>
+            <div id="daysList"></div>
+            <div class="clear"></div>
+            <button class="back" id="back2">رجوع إلى المحاضرين</button>
+        </section>
+
+        <!-- المرحلة 4 -->
+        <section id="step4">
+            <h2>اختر الموعد</h2>
+            <p class="info" id="info4"></p>
+            <p id="message"></p>
+            <div id="slotsList"></div>
+            <div class="clear"></div>
+
+            <p>
+                <span class="box freeColor"></span> متاح
+                <span class="box bookedColor"></span> محجوز
+                <span class="box breakColor"></span> استراحة
+            </p>
+
+            <!-- نموذج بيانات الطالب -->
+            <form id="bookingForm" novalidate>
+                <h3>بيانات الطالب</h3>
+                <p>الموعد المختار: <b id="selectedTime"></b></p>
+
+                <label for="studentName">الاسم الكامل</label>
+                <input type="text" id="studentName" name="studentName" required minlength="3" maxlength="100">
+                <span class="error" id="nameError"></span>
+
+                <label for="studentId">الرقم الجامعي</label>
+                <input type="text" id="studentId" name="studentId" required pattern="[0-9]{8}">
+                <span class="error" id="idError"></span>
+
+                <label for="studentEmail">البريد الإلكتروني</label>
+                <input type="email" id="studentEmail" name="studentEmail" required maxlength="100">
+                <span class="error" id="emailError"></span>
+
+                <label for="projectTitle">عنوان المشروع</label>
+                <input type="text" id="projectTitle" name="projectTitle" required minlength="5" maxlength="100">
+                <span class="error" id="titleError"></span>
+
+                <button type="submit">تأكيد الحجز</button>
+            </form>
+
+            <button class="back" id="back3">رجوع إلى الأيام</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>مشروع مساق تصميم وإدارة مواقع الإنترنت 1 - جامعة الأقصى</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
